@@ -1,0 +1,60 @@
+"""Rebuild the exact signed APK from public previous APK + bounded binary patch.
+Usage: delta.py make old.apk new.apk patch.gz | delta.py apply old.apk patch.gz output.apk
+"""
+import gzip, hashlib, struct, sys, zipfile
+from pathlib import Path
+MAGIC=b'ALTAIRDELTA1'
+def digest(b): return hashlib.sha256(b).digest()
+def ranges(p, data):
+    with zipfile.ZipFile(p) as f:
+        for e in sorted(f.infolist(),key=lambda x:x.header_offset):
+            off=e.header_offset
+            a,b=struct.unpack_from('<HH',data,off+26)
+            pos=off+30+a+b
+            yield e.filename,pos,e.compress_size
+def make(old,new,out):
+    a=Path(old).read_bytes();b=Path(new).read_bytes()
+    idx={name:(pos,n) for name,pos,n in ranges(old,a)}
+    cursor=0;copies=0
+    with gzip.open(out,'wb',compresslevel=9) as f:
+        f.write(MAGIC+digest(a)+digest(b)+struct.pack('<Q',len(b)))
+        for name,pos,n in ranges(new,b):
+            oldpos,oldn=idx.get(name,(-1,-1))
+            if n and oldn==n and a[oldpos:oldpos+n]==b[pos:pos+n]:
+                if cursor<pos:
+                    f.write(b'L'+struct.pack('<Q',pos-cursor)+b[cursor:pos])
+                f.write(b'C'+struct.pack('<QQ',oldpos,n))
+                cursor=pos+n;copies+=n
+        if cursor<len(b):f.write(b'L'+struct.pack('<Q',len(b)-cursor)+b[cursor:])
+        f.write(b'E')
+    print('Reused',copies,'of',len(b),'bytes, patch',Path(out).stat().st_size)
+def readexact(f,n):
+    b=f.read(n)
+    if len(b)!=n:raise ValueError('Truncated patch')
+    return b
+def apply(old,patch,out):
+    a=Path(old).read_bytes()
+    with gzip.open(patch,'rb') as f:
+        if readexact(f,len(MAGIC))!=MAGIC or readexact(f,32)!=digest(a):raise ValueError('Wrong base APK')
+        expect=readexact(f,32);length=struct.unpack('<Q',readexact(f,8))[0]
+        if length>2_000_000_000:raise ValueError('Oversize output')
+        h=hashlib.sha256();written=0
+        with open(out,'wb') as w:
+            while True:
+                kind=readexact(f,1)
+                if kind==b'E':break
+                if kind==b'C':
+                    pos,n=struct.unpack('<QQ',readexact(f,16))
+                    if pos+n>len(a):raise ValueError('Invalid copy range')
+                    data=a[pos:pos+n]
+                elif kind==b'L':
+                    n=struct.unpack('<Q',readexact(f,8))[0]
+                    if n>length-written:raise ValueError('Invalid literal range')
+                    data=readexact(f,n)
+                else:raise ValueError('Unknown operation')
+                if written+len(data)>length:raise ValueError('Invalid length')
+                w.write(data);h.update(data);written+=len(data)
+        if written!=length or h.digest()!=expect or f.read(1):raise ValueError('Bad output')
+    print('Verified exact APK:',h.hexdigest())
+if __name__=='__main__':
+    {'make':make,'apply':apply}[sys.argv[1]](*sys.argv[2:])

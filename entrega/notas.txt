@@ -1,5 +1,5 @@
-Altair Shadow 8.4
+Altair Shadow 10.0 · Primera entrega
 
-Ampliación del contenido de K-drama y K-pop con retos de identificación de actores, integrantes y series. Incluye las mejoras anteriores de aprendizaje de idiomas.
+Quiz Arena con 2.499 retos en inglés, temas, búsqueda, academia, cuaderno, profesor local por reglas y 23 situaciones de Canadá. Incluye la mezcla de fandoms prevista para 8.5. Los títulos del catálogo no incluyen necesariamente un clip o quiz propio.
 
-Actualización compatible con las instalaciones anteriores de Altair con la misma firma. Instala sin desinstalar para conservar tu progreso.
+Exporta tu progreso desde Perfil e instala sobre la versión anterior. La instalación física y los permisos de voz requieren prueba en Android.

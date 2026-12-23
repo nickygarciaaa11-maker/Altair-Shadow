@@ -25,7 +25,14 @@ jobs:
           if [ -z "$buildtools" ]; then buildtools="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1 | xargs dirname)"; fi
           export PATH="$buildtools:$PATH"
           echo "$buildtools" >> "$GITHUB_PATH"
-          cat entrega/parte-* > Altair.apk
+          if [ -f entrega/patch.gz ]; then
+            base=$(cat entrega/base.txt)
+            [[ "$base" =~ ^v[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]
+            curl -fLsS --retry 3 --max-time 180 "https://github.com/${GITHUB_REPOSITORY}/releases/download/$base/Altair.apk" -o base.apk
+            python3 delta.py apply base.apk entrega/patch.gz Altair.apk
+          else
+            cat entrega/parte-* > Altair.apk
+          fi
           sha256sum -c entrega/sha256.txt
           bash verificar.sh Altair.apk >> "$GITHUB_ENV"
       - name: Publicar y comprobar descarga
