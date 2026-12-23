@@ -23,6 +23,7 @@ jobs:
           set -euo pipefail
           export PATH="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1 | xargs dirname):$PATH"
           cat entrega/parte-* > Altair.apk
+          sha256sum -c entrega/sha256.txt
           bash verificar.sh Altair.apk >> "$GITHUB_ENV"
       - name: Publicar y comprobar descarga
         env:
