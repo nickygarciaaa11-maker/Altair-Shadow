@@ -8,7 +8,7 @@ fi
 info=$(aapt dump badging "$1") || { echo "No se pudo leer el manifiesto" >&2; exit 1; }
 line=$(grep -m1 '^package:' <<<"$info")
 echo "$line" >&2
-name=$(sed -n "s/.*name='\([^']*\)'.*/\1/p" <<<"$line")
+name=$(sed -n "s/^package: name='\([^']*\)'.*/\1/p" <<<"$line")
 code=$(sed -n "s/.*versionCode='\([^']*\)'.*/\1/p" <<<"$line")
 version=$(sed -n "s/.*versionName='\([^']*\)'.*/\1/p" <<<"$line")
 [[ "$name" == app.altair.nicky.plus5 && "$code" =~ ^[1-9][0-9]*$ && "$version" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]
