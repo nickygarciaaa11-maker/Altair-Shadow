@@ -2,7 +2,7 @@ name: Distribuir Altair
 on:
   push:
     branches: [main]
-    paths: ['entrega/**']
+    paths: ['entrega/**', '.github/workflows/altair.yml', 'verificar.sh', 'publicar.sh']
   workflow_dispatch:
 permissions:
   contents: write
@@ -21,7 +21,10 @@ jobs:
       - name: Reconstruir y verificar
         run: |
           set -euo pipefail
-          export PATH="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1 | xargs dirname):$PATH"
+          buildtools="$(find "$ANDROID_HOME/build-tools" -maxdepth 1 -type d -name '35.*' | sort -V | tail -1)"
+          if [ -z "$buildtools" ]; then buildtools="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1 | xargs dirname)"; fi
+          export PATH="$buildtools:$PATH"
+          echo "$buildtools" >> "$GITHUB_PATH"
           cat entrega/parte-* > Altair.apk
           sha256sum -c entrega/sha256.txt
           bash verificar.sh Altair.apk >> "$GITHUB_ENV"
