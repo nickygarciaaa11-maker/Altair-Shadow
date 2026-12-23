@@ -1,0 +1,30 @@
+name: Distribuir Altair
+on:
+  push:
+    branches: [main]
+    paths: ['entrega/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: altair-publicacion
+  cancel-in-progress: false
+jobs:
+  publicar:
+    if: github.repository == 'nickygarciaaa11-maker/Altair-Shadow' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reconstruir y verificar
+        run: |
+          set -euo pipefail
+          export PATH="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1 | xargs dirname):$PATH"
+          cat entrega/parte-* > Altair.apk
+          bash verificar.sh Altair.apk >> "$GITHUB_ENV"
+      - name: Publicar y comprobar descarga
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash publicar.sh
