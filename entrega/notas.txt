@@ -1,1 +1,1 @@
-Altair Shadow 10.8: Sendero de Altair. Seis regiones A1-C2, 292 etapas distribuidas en nueve cursos, 2087 retos integrados de gramática, escucha, dictado y construcción de frases, exámenes por nivel, repaso y progreso por idioma. Conserva todas las funciones previas.
+Altair Shadow 10.9 — Corrección de interfaz móvil. Mundos y Ambiente separados del título; navegación adaptable, texto grande y pantallas estrechas. Conserva el progreso.
