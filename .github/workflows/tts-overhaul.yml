@@ -1,0 +1,62 @@
+name: Regenerar voces neuronales (candidato)
+on:
+  push:
+    branches: [tts-neural-candidate]
+    paths: ['tts/overhaul/**', '.github/workflows/tts-overhaul.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install -r tts/overhaul/requirements.txt
+      - run: |
+          mkdir -p overhaul
+          cp tts/overhaul/map.json overhaul/
+          python tts/overhaul/prepare_models.py
+      - run: python tts/overhaul/render.py
+        env:
+          TTS_SHARDS: '20'
+          TTS_SHARD: ${{ matrix.shard }}
+          TTS_WORKERS: '3'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-shard-${{ matrix.shard }}
+          path: overhaul/assets/
+          if-no-files-found: error
+          retention-days: 14
+  verify:
+    needs: regenerate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: voice-shard-*
+          path: overhaul/assets
+          merge-multiple: true
+      - run: |
+          python - <<'PY'
+          import json,pathlib
+          m=json.load(open('tts/overhaul/map.json'))
+          missing=[p for p in m if not (pathlib.Path('overhaul/assets')/p).is_file()]
+          assert not missing,missing
+          print('Verified audio paths:',len(m))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: todas-las-voces-candidato
+          path: overhaul/assets/
+          retention-days: 14
