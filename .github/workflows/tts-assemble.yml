@@ -46,7 +46,7 @@ jobs:
           if [ "$(cat overhaul/missing.json)" != "[]" ]; then
             pip install -r tts/overhaul/requirements.txt
             python tts/overhaul/prepare_models.py
-            python tts/overhaul/render.py
+            python tts/assembly/render_fixed.py
           fi
       - name: Validar decodificación de todos los archivos
         run: |
