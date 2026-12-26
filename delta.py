@@ -57,4 +57,16 @@ def apply(old,patch,out):
         if written!=length or h.digest()!=expect or f.read(1):raise ValueError('Bad output')
     print('Verified exact APK:',h.hexdigest())
 if __name__=='__main__':
-    {'make':make,'apply':apply}[sys.argv[1]](*sys.argv[2:])
+    if sys.argv[1]=='apply' and Path(sys.argv[3]).read_bytes().startswith(b'ALTAIRPARTS1\n'):
+        import json,tempfile,delta_named
+        manifest=json.loads(Path(sys.argv[3]).read_bytes().split(b'\n',1)[1])
+        with tempfile.NamedTemporaryFile() as joined:
+            for name in manifest['parts']:
+                if not name.startswith('patch.part.') or not name[11:].isdigit():raise ValueError('Invalid patch part')
+                joined.write(Path(sys.argv[3]).with_name(name).read_bytes())
+            joined.flush()
+            if hashlib.file_digest(open(joined.name,'rb'),'sha256').hexdigest()!=manifest['sha256']:raise ValueError('Patch parts mismatch')
+            delta_named.apply(sys.argv[2],joined.name,sys.argv[4])
+    else:
+        {'make':make,'apply':apply}[sys.argv[1]](*sys.argv[2:])
+

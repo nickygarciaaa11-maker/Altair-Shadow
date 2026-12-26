@@ -1,3 +1,1 @@
-Altair 10.2 · Android y web
-
-Para iPhone y navegador abre https://altair-shadow-nicky.resourcefulbegonia2048.chatgpt.site/?inicio=102 en Safari. En Android instala Altair.apk sobre la versión anterior y confirma Actualizar. Desde Perfil puedes compartir el enlace universal. Los archivos web.html y web.sig son para el actualizador.
+Altair 10.3: 36 lecturas bilingües, 432 retos de comprensión, escucha y dictado; 40 trabalenguas. 184 MP3 de frases y trabalenguas, 680 MP3 de palabras y 611 MP3 de 712 preguntas visuales. Nueve idiomas. Correcciones detalladas y XP por recuperación. Voces sintéticas; pronunciación automática orientativa donde compatible. APK con el ID y certificado originales. Web PWA actualizada.
