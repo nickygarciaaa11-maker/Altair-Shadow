@@ -1,0 +1,78 @@
+name: Ensamblar APK de voces (sin firma)
+on:
+  push:
+    branches: [tts-neural-candidate]
+    paths: ['tts/assembly/**', '.github/workflows/tts-assemble.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Esperar lotes de generación y descargar audios
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run watch 52020517869 --exit-status --interval 10 || true
+          mkdir -p overhaul/assets incoming-old incoming-new
+          gh run download 52019987820 -p 'voice-shard-*' -D incoming-old || true
+          gh run download 52020517869 -p 'voice-shard-*' -D incoming-new || true
+          cp tts/overhaul/map.json overhaul/
+          python - <<'PY'
+          import json,pathlib,shutil
+          m=json.load(open('overhaul/map.json'))
+          for src in ('incoming-old','incoming-new'):
+            for p in pathlib.Path(src).glob('voice-shard-*'):
+              for f in p.rglob('*.mp3'):
+                name=f.relative_to(p).as_posix()
+                if name in m:
+                  d=pathlib.Path('overhaul/assets')/name
+                  d.parent.mkdir(parents=True,exist_ok=True)
+                  shutil.copyfile(f,d)
+          missing=[p for p in m if not (pathlib.Path('overhaul/assets')/p).is_file()]
+          print('Faltan:',len(missing),missing)
+          pathlib.Path('overhaul/missing.json').write_text(json.dumps(missing))
+          PY
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Reintentar sólo los faltantes
+        run: |
+          if [ "$(cat overhaul/missing.json)" != "[]" ]; then
+            pip install -r tts/overhaul/requirements.txt
+            python tts/overhaul/prepare_models.py
+            python tts/overhaul/render.py
+          fi
+      - name: Validar decodificación de todos los archivos
+        run: |
+          python - <<'PY'
+          import json,pathlib,subprocess,concurrent.futures
+          m=json.load(open('overhaul/map.json')); root=pathlib.Path('overhaul/assets')
+          missing=[p for p in m if not (root/p).is_file()]
+          assert not missing,missing
+          def verify(p):
+            r=subprocess.run(['ffmpeg','-v','error','-xerror','-i',str(root/p),'-f','null','-'],capture_output=True)
+            if r.returncode: return p
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as c:
+            failures=[p for p in c.map(verify,m) if p]
+          assert not failures,failures
+          print('MP3 decodificados:',len(m))
+          PY
+      - name: Construir APK sin firma, nunca publicar automáticamente
+        run: |
+          curl -fLsS --retry 3 https://github.com/${GITHUB_REPOSITORY}/releases/download/v10.11/Altair.apk -o base.apk
+          python tts/integrate_10_12.py base.apk overhaul/assets overhaul/map.json Altair-unsigned.apk
+          sha256sum Altair-unsigned.apk > unsigned.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Altair-10-12-sin-firma
+          path: |
+            Altair-unsigned.apk
+            unsigned.sha256
+          if-no-files-found: error
+          retention-days: 14
