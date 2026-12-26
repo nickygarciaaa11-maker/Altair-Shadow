@@ -1,2 +1,2 @@
 ALTAIRPARTS1
-{"parts": ["patch.part.00", "patch.part.01", "patch.part.02", "patch.part.03", "patch.part.04", "patch.part.05", "patch.part.06", "patch.part.07", "patch.part.08", "patch.part.09", "patch.part.10", "patch.part.11", "patch.part.12", "patch.part.13", "patch.part.14"], "sha256": "66e0194a13addac6ef3e0d1cd3b75e899128340db58bc045515f6f993805f574"}
+{"parts": ["patch.part.000", "patch.part.001", "patch.part.002", "patch.part.003", "patch.part.004", "patch.part.005", "patch.part.006", "patch.part.007", "patch.part.008", "patch.part.009"], "sha256": "120bae8a7860f788b10a174132b7b947b066d589c1b3e1bfae604324ca333b6e"}
