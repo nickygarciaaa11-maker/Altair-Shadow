@@ -1,1 +1,1 @@
-Altair Shadow 10.9 — Corrección de interfaz móvil. Mundos y Ambiente separados del título; navegación adaptable, texto grande y pantallas estrechas. Conserva el progreso.
+Altair Shadow 10.10 — Actualización para Android de los audios de aprendizaje y las historias. Instala sobre la versión anterior sin desinstalar; te recomendamos exportar tu progreso desde Perfil. La versión web firmada permanece en 10.9.
