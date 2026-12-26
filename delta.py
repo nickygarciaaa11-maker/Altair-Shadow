@@ -66,7 +66,9 @@ if __name__=='__main__':
                 joined.write(Path(sys.argv[3]).with_name(name).read_bytes())
             joined.flush()
             if hashlib.file_digest(open(joined.name,'rb'),'sha256').hexdigest()!=manifest['sha256']:raise ValueError('Patch parts mismatch')
-            delta_named.apply(sys.argv[2],joined.name,sys.argv[4])
+            with gzip.open(joined.name,"rb") as check: magic=check.read(len(MAGIC))
+            if magic==MAGIC: apply(sys.argv[2],joined.name,sys.argv[4])
+            else: delta_named.apply(sys.argv[2],joined.name,sys.argv[4])
     else:
         {'make':make,'apply':apply}[sys.argv[1]](*sys.argv[2:])
 
