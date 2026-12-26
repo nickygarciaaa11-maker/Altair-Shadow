@@ -38,6 +38,9 @@ with zipfile.ZipFile(a.base) as base:
   return s.replace('Primera fase: nuevas narraciones de El sendero del valle.',f"{'Prueba de voces (no es la actualización pública).' if a.candidate else 'Voces neuronales integradas.'} {len(available)} clips nuevos; inglés norteamericano. Los acentos dependen del modelo.")
  js('releases.js',rel)
  for p in available:changes['assets/'+p]=(a.audio/p).read_bytes()
+ if not a.candidate:
+  from derived import derived
+  derived(base,a.audio,m,changes)
  with zipfile.ZipFile(a.out,'w') as out:
   def add(info,data):
    info=copy.copy(info);info.extra=b''
@@ -47,6 +50,8 @@ with zipfile.ZipFile(a.base) as base:
    out.writestr(info,data)
   for info in base.infolist():
    if info.filename.startswith('META-INF/'):continue
+   # Legacy 'audio/' was superseded by route/convo/words and has no playback references.
+   if not a.candidate and (info.filename.startswith('assets/audio/') or info.filename in ['assets/voices/seoulen3.mp3','assets/voices/seoulen4.mp3','assets/voices/seoulen5.mp3']):continue
    add(info,changes.pop(info.filename,base.read(info.filename)))
   for name,data in sorted(changes.items()):
    info=zipfile.ZipInfo(name,date_time=(2026,12,26,18,0,0));info.compress_type=zipfile.ZIP_STORED;add(info,data)
