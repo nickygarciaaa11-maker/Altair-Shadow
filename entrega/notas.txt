@@ -1,1 +1,1 @@
-Altair Shadow 10.10 — Actualización para Android de los audios de aprendizaje y las historias. Instala sobre la versión anterior sin desinstalar; te recomendamos exportar tu progreso desde Perfil. La versión web firmada permanece en 10.9.
+Altair Shadow 10.11 — primera fase de voces neuronales gratuitas: 28 frases renovadas en la lectura del valle y ocho muestras de narración en el apartado Actualizar y compartir. Conserva el identificador y la firma de Android. La versión web no cambia.
