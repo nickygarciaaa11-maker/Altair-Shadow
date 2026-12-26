@@ -32,6 +32,7 @@ jobs:
           TTS_SHARD: ${{ matrix.shard }}
           TTS_WORKERS: '3'
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: voice-shard-${{ matrix.shard }}
           path: overhaul/assets/
@@ -39,6 +40,7 @@ jobs:
           retention-days: 14
   verify:
     needs: regenerate
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

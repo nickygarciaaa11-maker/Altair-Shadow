@@ -13,7 +13,7 @@ def init():
  rt.InferenceSession=sess
  from kokoro_onnx import Kokoro
 
-def run(job):
+def run_once(job):
  global k,ko,de,ru
  l,t,paths=job
  try:
@@ -61,7 +61,17 @@ def run(job):
    d=OUT/p;d.parent.mkdir(parents=True,exist_ok=True)
    if not d.exists(): os.link(dest,d)
   return (len(paths),l,'')
- except Exception as e: return (0,l,repr(e)+' '+t[:60])
+ except Exception as e: return (0,l,repr(e)+' '+repr(paths)+' '+t[:100])
+def run(job):
+ result=run_once(job)
+ if result[0]:return result
+ l,t,paths=job
+ alternative=t.rstrip() + ('。' if l in {'ja','zh'} else '.')
+ if alternative!=t:
+  retry=run_once((l,alternative,paths))
+  if retry[0]:return retry
+  result=retry
+ return result
 if __name__=='__main__':
  from collections import defaultdict,Counter
  m=json.loads((ROOT/'map.json').read_text()); group=defaultdict(list)
@@ -76,7 +86,7 @@ if __name__=='__main__':
  with mp.Pool(int(os.environ.get('TTS_WORKERS','4')),initializer=init) as pool,open(ROOT/'render-errors.txt','a') as log:
   for i,(v,l,e) in enumerate(pool.imap_unordered(run,jobs,chunksize=1),1):
    n+=v;c[l]+=v
-   if e:log.write(e+'\n');log.flush()
+   if e:log.write(e+'\n');log.flush();print('FAILED',e,flush=True)
    if i%50==0:print(i,n,dict(c),round(time.monotonic()-start,1),flush=True)
  print('DONE',n,dict(c),flush=True)
  if n!=expected:raise SystemExit(f'Incomplete shard: {n}/{expected}')
