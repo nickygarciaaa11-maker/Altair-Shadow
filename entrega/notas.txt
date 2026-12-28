@@ -1,5 +1,5 @@
-Altair Shadow 10.13 — Historias bíblicas en inglés, versículo diario, abreviaciones y señales e indicaciones. Incluye siete nuevas grabaciones de voz y preserva el contenido de 10.12.
+Altair Shadow 10.14 — Clase diaria mixta prioritaria con sesiones de 8, 12 o 18 preguntas. Integra gramática, vocabulario, escucha, dictado, lectura, contracciones, abreviaciones, diálogos, modismos, señalización, historias bíblicas, fandoms y maquillaje. Repasa errores, mantiene la sesión abierta y registra XP y racha en el perfil existente. Añade 48 títulos, 40 términos de belleza, 4 ilustraciones y 3 videos educativos bilingües.
 
-**IMPORTANTE: migración única de Android.** La nueva firma permanente utiliza un identificador de aplicación nuevo: se instala junto a la versión anterior, sin borrarla. En la versión anterior, entra a Perfil → Exportar ruta completa. Guarda el archivo JSON fuera de la app y haz también una copia de la biblioteca anterior si la usas. Instala la nueva APK, entra a Perfil → Restaurar copia y confirma. Comprueba tu progreso antes de considerar borrar la versión antigua. El actualizador de la nueva APK seguirá funcionando con las futuras versiones firmadas por la nueva clave.
+**Actualización directa desde 10.13:** mismo paquete app.altair.nicky.plus6 y mismo certificado. No desinstales tu aplicación. Se conserva la base de datos local y la clave de perfil. Recomendamos exportar una copia en Perfil como precaución. Si aún utilizas 10.12 o anterior, primero conserva su copia e importa en la nueva aplicación.
 
-Web/iPhone 10.13: https://altair-shadow-nicky.resourcefulbegonia2048.chatgpt.site
+Web/iPhone 10.14: https://altair-shadow-nicky.resourcefulbegonia2048.chatgpt.site
