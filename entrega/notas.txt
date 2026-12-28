@@ -1,1 +1,5 @@
-Altair Shadow 10.12 — actualización de voces grabadas en Academia y otros módulos. 6,978 grabaciones registradas y selección de velocidad normal o 0.72×. Conserva el identificador y certificado de Android. La versión web no cambia.
+Altair Shadow 10.13 — Historias bíblicas en inglés, versículo diario, abreviaciones y señales e indicaciones. Incluye siete nuevas grabaciones de voz y preserva el contenido de 10.12.
+
+**IMPORTANTE: migración única de Android.** La nueva firma permanente utiliza un identificador de aplicación nuevo: se instala junto a la versión anterior, sin borrarla. En la versión anterior, entra a Perfil → Exportar ruta completa. Guarda el archivo JSON fuera de la app y haz también una copia de la biblioteca anterior si la usas. Instala la nueva APK, entra a Perfil → Restaurar copia y confirma. Comprueba tu progreso antes de considerar borrar la versión antigua. El actualizador de la nueva APK seguirá funcionando con las futuras versiones firmadas por la nueva clave.
+
+Web/iPhone 10.13: https://altair-shadow-nicky.resourcefulbegonia2048.chatgpt.site
