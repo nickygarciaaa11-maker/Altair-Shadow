@@ -1,5 +1,3 @@
-Altair Shadow 10.14 — Clase diaria mixta prioritaria con sesiones de 8, 12 o 18 preguntas. Integra gramática, vocabulario, escucha, dictado, lectura, contracciones, abreviaciones, diálogos, modismos, señalización, historias bíblicas, fandoms y maquillaje. Repasa errores, mantiene la sesión abierta y registra XP y racha en el perfil existente. Añade 48 títulos, 40 términos de belleza, 4 ilustraciones y 3 videos educativos bilingües.
+Altair Shadow 10.15 — Mundo Místico
 
-**Actualización directa desde 10.13:** mismo paquete app.altair.nicky.plus6 y mismo certificado. No desinstales tu aplicación. Se conserva la base de datos local y la clave de perfil. Recomendamos exportar una copia en Perfil como precaución. Si aún utilizas 10.12 o anterior, primero conserva su copia e importa en la nueva aplicación.
-
-Web/iPhone 10.14: https://altair-shadow-nicky.resourcefulbegonia2048.chatgpt.site
+38 seres y criaturas, 174 preguntas, 8 leyendas, 14 referencias literarias, 6 ilustraciones y 3 videos bilingües. Incluye mitología en la clase mixta y conserva el progreso. Mismo identificador y firma que 10.14. Instalar encima, sin desinstalar.
