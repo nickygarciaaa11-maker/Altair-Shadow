@@ -1,1 +1,1 @@
-Altair Shadow 10.18: portada original del viajero y el gato; 12 imágenes seleccionables, personalización independiente de fondo, textos, botones, tarjetas, navegación y tipografía, conserva las clases y el progreso. Misma firma e identificador Android.
+Altair Shadow 10.19 — Apariencia y accesibilidad: paletas reales, fondos independientes, letras de 14 a 32 px, color de texto, alto contraste, preferencias persistentes. Conserva la identidad, firma y progreso.
