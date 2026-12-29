@@ -1,1 +1,1 @@
-Altair Shadow 10.19 — Apariencia y accesibilidad: paletas reales, fondos independientes, letras de 14 a 32 px, color de texto, alto contraste, preferencias persistentes. Conserva la identidad, firma y progreso.
+Altair Shadow 11.00 — Academia Arcana: seis rutas, entorno adaptable, aprendizaje adaptativo y memoria, experiencia y monedas, tienda, familiares, agenda, diccionario, favoritos, avisos y accesibilidad. Mismo identificador, firma y datos de la 10.19.
