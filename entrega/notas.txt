@@ -1,1 +1,1 @@
-Altair Shadow 10.17: motor neuronal VITS con descarga por idioma; sesiones persistentes, meta diaria, XP extra por finalizar y revisión histórica. Conserva identificador y firma. Los vídeos grabados conservan pistas originales; reproducción neuronal depende de compatibilidad y conexión.
+Altair Shadow 10.18: portada original del viajero y el gato; 12 imágenes seleccionables, personalización independiente de fondo, textos, botones, tarjetas, navegación y tipografía, conserva las clases y el progreso. Misma firma e identificador Android.
