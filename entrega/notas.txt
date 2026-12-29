@@ -1,3 +1,1 @@
-Altair Shadow 10.16 — Aprende a tu ritmo
-
-Inicio y Academia simplificados, clase general de 21 temas en inglés, clases por tema y personalizadas, repaso, orden de palabras, práctica de voz y guardado de varias sesiones. Conserva todos los mundos, temas y contenido. Instala encima de 10.15 sin desinstalar.
+Altair Shadow 10.17: motor neuronal VITS con descarga por idioma; sesiones persistentes, meta diaria, XP extra por finalizar y revisión histórica. Conserva identificador y firma. Los vídeos grabados conservan pistas originales; reproducción neuronal depende de compatibilidad y conexión.
