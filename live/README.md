@@ -1,0 +1,5 @@
+# Altair Live
+
+Canal de contenido independiente de APK y web (11.03+). `catalog.json` es el sobre firmado que consume la app; `catalog-source.json` es la fuente editable. Para publicar, conservar IDs estables y las entregas previas, incrementar `revision`, validar el esquema y firmar el JSON exacto con RSA-PKCS1-v1_5/SHA-256, dominio `Altair-Live/1\n` seguido del payload UTF-8. La clave privada nunca se sube al repositorio. Actualizar el sobre y la fuente mediante acceso autenticado. No publicar credenciales ni datos personales. El catálogo es contenido público; no autoriza código. Los cambios de contenido no requieren APK; cambios de funcionalidad sí. La app sincroniza al abrir, recuperar conexión, volver al primer plano, cada 15 minutos mientras está abierta y al pulsar Sincronizar ahora. Mantiene última entrega válida disponible sin conexión; los recursos multimedia externos pueden requerir red. Mantener evaluación de graduación separada del catálogo Live.
+
+La interfaz privada de administración aún no está implementada; se publica desde el repositorio con autorización del propietario.
