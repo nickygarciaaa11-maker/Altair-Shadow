@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 2,
-  "published": "2026-12-29",
-  "title": "Las rutas del conocimiento",
+  "revision": 3,
+  "published": "2026-12-30",
+  "title": "El Sultán · historia, cine y aprendizaje",
   "questions": [
     {
       "id": "en-a2-travel-001",
@@ -222,6 +222,486 @@
       ],
       "explanation": "谢谢 (xièxie) = gracias.",
       "spoken": "谢谢。"
+    },
+    {
+      "id": "sultan114-01",
+      "lang": "en",
+      "level": "B1",
+      "category": "El Sultán · Solimán",
+      "prompt": "Which empire did Suleiman the Magnificent rule?",
+      "answer": "The Ottoman Empire",
+      "options": [
+        "The Ottoman Empire",
+        "The Roman Empire",
+        "The Persian Empire",
+        "The British Empire"
+      ],
+      "explanation": "Solimán I fue sultán del Imperio otomano.",
+      "spoken": "Which empire did Suleiman the Magnificent rule?"
+    },
+    {
+      "id": "sultan114-02",
+      "lang": "en",
+      "level": "B1",
+      "category": "El Sultán · Solimán",
+      "prompt": "In which year did Suleiman become sultan?",
+      "answer": "1520",
+      "options": [
+        "1520",
+        "1453",
+        "1492",
+        "1600"
+      ],
+      "explanation": "Subió al trono en 1520.",
+      "spoken": "In which year did Suleiman become sultan?"
+    },
+    {
+      "id": "sultan114-03",
+      "lang": "en",
+      "level": "B1",
+      "category": "El Sultán · Solimán",
+      "prompt": "Who was Suleiman's father?",
+      "answer": "Selim I",
+      "options": [
+        "Selim I",
+        "Mehmed II",
+        "Selim II",
+        "Osman I"
+      ],
+      "explanation": "Selim I fue su padre y predecesor.",
+      "spoken": "Who was Suleiman's father?"
+    },
+    {
+      "id": "sultan114-04",
+      "lang": "en",
+      "level": "B1",
+      "category": "El Sultán · Solimán",
+      "prompt": "What was the capital of the Ottoman Empire under Suleiman?",
+      "answer": "Constantinople (Istanbul)",
+      "options": [
+        "Constantinople (Istanbul)",
+        "Ankara",
+        "Cairo",
+        "Athens"
+      ],
+      "explanation": "Constantinopla, hoy Estambul, era la capital imperial.",
+      "spoken": "What was the capital of the Ottoman Empire under Suleiman?"
+    },
+    {
+      "id": "sultan114-05",
+      "lang": "en",
+      "level": "B1",
+      "category": "El Sultán · Solimán",
+      "prompt": "What does the title Kanuni mean?",
+      "answer": "The Lawgiver",
+      "options": [
+        "The Lawgiver",
+        "The Navigator",
+        "The Physician",
+        "The Merchant"
+      ],
+      "explanation": "Kanuni significa el Legislador, por su labor jurídica.",
+      "spoken": "What does the title Kanuni mean?"
+    },
+    {
+      "id": "sultan114-06",
+      "lang": "en",
+      "level": "B1",
+      "category": "El Sultán · Solimán",
+      "prompt": "Which century was Suleiman's reign part of?",
+      "answer": "The sixteenth century",
+      "options": [
+        "The sixteenth century",
+        "The fifth century",
+        "The twelfth century",
+        "The nineteenth century"
+      ],
+      "explanation": "Su reinado pertenece al siglo XVI.",
+      "spoken": "Which century was Suleiman's reign part of?"
+    },
+    {
+      "id": "sultan114-07",
+      "lang": "en",
+      "level": "B1",
+      "category": "El Sultán · Solimán",
+      "prompt": "Which activity was Suleiman particularly associated with?",
+      "answer": "Legal reform",
+      "options": [
+        "Legal reform",
+        "Inventing the telephone",
+        "Inventing photography",
+        "Launching satellites"
+      ],
+      "explanation": "La codificación jurídica fue parte de su legado.",
+      "spoken": "Which activity was Suleiman particularly associated with?"
+    },
+    {
+      "id": "sultan114-08",
+      "lang": "en",
+      "level": "B1",
+      "category": "El Sultán · Solimán",
+      "prompt": "What is the Turkish title of the television series?",
+      "answer": "Muhteşem Yüzyıl",
+      "options": [
+        "Muhteşem Yüzyıl",
+        "Diriliş: Ertuğrul",
+        "Kara Sevda",
+        "Yargı"
+      ],
+      "explanation": "El título internacional es Magnificent Century, conocido en español como El Sultán.",
+      "spoken": "What is the Turkish title of the television series?"
+    },
+    {
+      "id": "sultan114-09",
+      "lang": "en",
+      "level": "B1",
+      "category": "El Sultán · Solimán",
+      "prompt": "Who portrays Sultan Suleiman in Magnificent Century?",
+      "answer": "Halit Ergenç",
+      "options": [
+        "Halit Ergenç",
+        "Okan Yalabık",
+        "Selim Bayraktar",
+        "Murat Yıldırım"
+      ],
+      "explanation": "Halit Ergenç interpreta al protagonista.",
+      "spoken": "Who portrays Sultan Suleiman in Magnificent Century?"
+    },
+    {
+      "id": "sultan114-10",
+      "lang": "en",
+      "level": "B1",
+      "category": "El Sultán · Solimán",
+      "prompt": "Who portrays Hürrem in the original cast?",
+      "answer": "Meryem Uzerli",
+      "options": [
+        "Meryem Uzerli",
+        "Nebahat Çehre",
+        "Selma Ergeç",
+        "Filiz Ahmet"
+      ],
+      "explanation": "Meryem Uzerli interpretó a Hürrem en el reparto original.",
+      "spoken": "Who portrays Hürrem in the original cast?"
+    },
+    {
+      "id": "sultan114-11",
+      "lang": "en",
+      "level": "B1",
+      "category": "El Sultán · Solimán",
+      "prompt": "Which palace features prominently in the series?",
+      "answer": "Topkapı Palace",
+      "options": [
+        "Topkapı Palace",
+        "Buckingham Palace",
+        "Versailles",
+        "The Taj Mahal"
+      ],
+      "explanation": "El palacio de Topkapı es un escenario central de la historia televisiva.",
+      "spoken": "Which palace features prominently in the series?"
+    },
+    {
+      "id": "sultan114-12",
+      "lang": "en",
+      "level": "B1",
+      "category": "El Sultán · Solimán",
+      "prompt": "Who is Suleiman's close friend and grand vizier in the series?",
+      "answer": "Pargalı Ibrahim",
+      "options": [
+        "Pargalı Ibrahim",
+        "Osman I",
+        "Alexander the Great",
+        "Richard III"
+      ],
+      "explanation": "Pargalı Ibrahim es un personaje central y consejero del sultán.",
+      "spoken": "Who is Suleiman's close friend and grand vizier in the series?"
+    },
+    {
+      "id": "sultan114-13",
+      "lang": "en",
+      "level": "B1",
+      "category": "El Sultán · Solimán",
+      "prompt": "Which actor plays Pargalı Ibrahim?",
+      "answer": "Okan Yalabık",
+      "options": [
+        "Okan Yalabık",
+        "Halit Ergenç",
+        "Selim Bayraktar",
+        "Ali Uyandıran"
+      ],
+      "explanation": "Okan Yalabık interpreta a Ibrahim Paşa.",
+      "spoken": "Which actor plays Pargalı Ibrahim?"
+    },
+    {
+      "id": "sultan114-14",
+      "lang": "en",
+      "level": "B1",
+      "category": "El Sultán · Solimán",
+      "prompt": "Who portrays Sümbül Ağa?",
+      "answer": "Selim Bayraktar",
+      "options": [
+        "Selim Bayraktar",
+        "Halit Ergenç",
+        "Okan Yalabık",
+        "Murat Tüzün"
+      ],
+      "explanation": "Selim Bayraktar forma parte del reparto como Sümbül Ağa.",
+      "spoken": "Who portrays Sümbül Ağa?"
+    },
+    {
+      "id": "sultan114-15",
+      "lang": "en",
+      "level": "B1",
+      "category": "El Sultán · Solimán",
+      "prompt": "Which actor portrays Daye Hatun?",
+      "answer": "Sema Keçik",
+      "options": [
+        "Sema Keçik",
+        "Meryem Uzerli",
+        "Filiz Ahmet",
+        "Selma Ergeç"
+      ],
+      "explanation": "Sema Keçik interpreta a Daye Hatun.",
+      "spoken": "Which actor portrays Daye Hatun?"
+    },
+    {
+      "id": "sultan114-16",
+      "lang": "en",
+      "level": "B1",
+      "category": "El Sultán · Solimán",
+      "prompt": "How should we describe Magnificent Century?",
+      "answer": "A historical drama",
+      "options": [
+        "A historical drama",
+        "A science-fiction documentary",
+        "A sports competition",
+        "A cooking tutorial"
+      ],
+      "explanation": "Es un drama histórico, no una reconstrucción documental exacta.",
+      "spoken": "How should we describe Magnificent Century?"
+    },
+    {
+      "id": "sultan114-17",
+      "lang": "en",
+      "level": "A2",
+      "category": "El Sultán · Solimán",
+      "prompt": "What does 'sultan' mean in this context?",
+      "answer": "A ruler",
+      "options": [
+        "A ruler",
+        "A musician",
+        "A baker",
+        "A sailor"
+      ],
+      "explanation": "Sultan se refiere a un gobernante.",
+      "spoken": "What does 'sultan' mean in this context?"
+    },
+    {
+      "id": "sultan114-18",
+      "lang": "en",
+      "level": "A2",
+      "category": "El Sultán · Solimán",
+      "prompt": "How do you say 'palacio' in English?",
+      "answer": "Palace",
+      "options": [
+        "Palace",
+        "Prison",
+        "Village",
+        "Harbour"
+      ],
+      "explanation": "Palace significa palacio.",
+      "spoken": "How do you say 'palacio' in English?"
+    },
+    {
+      "id": "sultan114-19",
+      "lang": "en",
+      "level": "A2",
+      "category": "El Sultán · Solimán",
+      "prompt": "Which word means 'trono'?",
+      "answer": "Throne",
+      "options": [
+        "Throne",
+        "Crown",
+        "Garden",
+        "Gate"
+      ],
+      "explanation": "Throne es trono; crown es corona.",
+      "spoken": "Which word means 'trono'?"
+    },
+    {
+      "id": "sultan114-20",
+      "lang": "en",
+      "level": "A2",
+      "category": "El Sultán · Solimán",
+      "prompt": "What is the meaning of 'reign'?",
+      "answer": "Period of a ruler's rule",
+      "options": [
+        "Period of a ruler's rule",
+        "A type of weather",
+        "A royal meal",
+        "A journey by sea"
+      ],
+      "explanation": "Reign se refiere al reinado de un gobernante.",
+      "spoken": "What is the meaning of 'reign'?"
+    },
+    {
+      "id": "sultan114-21",
+      "lang": "en",
+      "level": "A2",
+      "category": "El Sultán · Solimán",
+      "prompt": "Complete: Suleiman ___ the Ottoman Empire.",
+      "answer": "ruled",
+      "options": [
+        "ruled",
+        "rule",
+        "ruling",
+        "was rule"
+      ],
+      "explanation": "Usamos ruled, pasado simple, para hablar de la historia.",
+      "spoken": "Complete: Suleiman ___ the Ottoman Empire."
+    },
+    {
+      "id": "sultan114-22",
+      "lang": "en",
+      "level": "A2",
+      "category": "El Sultán · Solimán",
+      "prompt": "Complete: The palace ___ in Istanbul.",
+      "answer": "is",
+      "options": [
+        "is",
+        "are",
+        "am",
+        "be"
+      ],
+      "explanation": "Palace es singular y requiere is.",
+      "spoken": "Complete: The palace ___ in Istanbul."
+    },
+    {
+      "id": "sultan114-23",
+      "lang": "en",
+      "level": "A2",
+      "category": "El Sultán · Solimán",
+      "prompt": "Complete: Hürrem is a character ___ the series.",
+      "answer": "in",
+      "options": [
+        "in",
+        "at",
+        "to",
+        "from inside of"
+      ],
+      "explanation": "In the series significa en la serie.",
+      "spoken": "Complete: Hürrem is a character ___ the series."
+    },
+    {
+      "id": "sultan114-24",
+      "lang": "en",
+      "level": "A2",
+      "category": "El Sultán · Solimán",
+      "prompt": "Which phrase means 'el consejero del sultán'?",
+      "answer": "The sultan's advisor",
+      "options": [
+        "The sultan's advisor",
+        "The advisor's sultan",
+        "The sultan's garden",
+        "The advisor's palace"
+      ],
+      "explanation": "El apóstrofo seguido de s marca posesión.",
+      "spoken": "Which phrase means 'el consejero del sultán'?"
+    },
+    {
+      "id": "sultan114-25",
+      "lang": "en",
+      "level": "A2",
+      "category": "El Sultán · Solimán",
+      "prompt": "Choose the correct comparison: The palace is ___ than the house.",
+      "answer": "larger",
+      "options": [
+        "larger",
+        "large",
+        "largest",
+        "more larger"
+      ],
+      "explanation": "Larger than es la estructura comparativa correcta.",
+      "spoken": "Choose the correct comparison: The palace is ___ than the house."
+    },
+    {
+      "id": "sultan114-26",
+      "lang": "en",
+      "level": "A2",
+      "category": "El Sultán · Solimán",
+      "prompt": "Which word means 'ley'?",
+      "answer": "Law",
+      "options": [
+        "Law",
+        "Low",
+        "Lake",
+        "Lane"
+      ],
+      "explanation": "Law significa ley; low significa bajo.",
+      "spoken": "Which word means 'ley'?"
+    },
+    {
+      "id": "sultan114-27",
+      "lang": "en",
+      "level": "A2",
+      "category": "El Sultán · Solimán",
+      "prompt": "Complete: The series is inspired ___ history.",
+      "answer": "by",
+      "options": [
+        "by",
+        "on",
+        "at",
+        "to"
+      ],
+      "explanation": "Inspired by significa inspirado en.",
+      "spoken": "Complete: The series is inspired ___ history."
+    },
+    {
+      "id": "sultan114-28",
+      "lang": "en",
+      "level": "B1",
+      "category": "El Sultán · Solimán",
+      "prompt": "What is the difference between a historical drama and a history book?",
+      "answer": "A drama may fictionalize events",
+      "options": [
+        "A drama may fictionalize events",
+        "A drama is always a primary source",
+        "A book cannot describe history",
+        "They are always identical"
+      ],
+      "explanation": "Una serie puede adaptar y dramatizar hechos; comprueba los datos históricos.",
+      "spoken": "What is the difference between a historical drama and a history book?"
+    },
+    {
+      "id": "sultan114-29",
+      "lang": "en",
+      "level": "A2",
+      "category": "El Sultán · Solimán",
+      "prompt": "What does 'advisor' mean?",
+      "answer": "Someone who gives advice",
+      "options": [
+        "Someone who gives advice",
+        "Someone who builds bridges",
+        "Someone who cooks meals",
+        "Someone who sells cloth"
+      ],
+      "explanation": "Advisor significa asesor o consejero.",
+      "spoken": "What does 'advisor' mean?"
+    },
+    {
+      "id": "sultan114-30",
+      "lang": "en",
+      "level": "A2",
+      "category": "El Sultán · Solimán",
+      "prompt": "Which phrase asks for the actor's name?",
+      "answer": "Who plays the sultan?",
+      "options": [
+        "Who plays the sultan?",
+        "Where is the palace?",
+        "When does it end?",
+        "How old is the palace?"
+      ],
+      "explanation": "Who pregunta por una persona.",
+      "spoken": "Which phrase asks for the actor's name?"
     }
   ],
   "stories": [
@@ -255,6 +735,11 @@
       "id": "new-002",
       "title": "Primera entrega en directo",
       "text": "Nueva práctica de idiomas y una lectura sobre la tradición taína. Esta entrega llega desde el catálogo remoto, sin reinstalar."
+    },
+    {
+      "id": "sultan114-announcement",
+      "title": "El Sultán: 30 preguntas nuevas",
+      "text": "Un recorrido por la serie Magnificent Century, la historia de Solimán I y vocabulario inglés. Distingue la ficción de la historia."
     }
   ],
   "pets": [],
