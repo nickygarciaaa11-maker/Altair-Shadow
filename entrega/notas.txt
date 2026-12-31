@@ -1,1 +1,1 @@
-Altair Shadow 12.01: menú lateral, inicio simplificado, academia agrupada, guía de estudio, práctica rápida de cinco preguntas y clases en curso. Conserva portada, progreso, firma y Altair Live.
+Altair Shadow 12.02 · Menú deslizante, controles Audio, preguntas mejoradas y conservación de progreso.
