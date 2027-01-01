@@ -1,1 +1,1 @@
-Altair Shadow 12.07 · Navegación equilibrada, portada refinada y tema Noche carmesí predeterminado en perfiles nuevos.
+Altair Shadow 12.08 · Reparación de audio: 52 nuevos MP3 neuronales, 3466 archivos vinculados y reproducción alternativa.
