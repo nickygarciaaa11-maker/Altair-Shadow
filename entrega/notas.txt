@@ -1,1 +1,1 @@
-Altair Shadow 12.02 · Menú deslizante, controles Audio, preguntas mejoradas y conservación de progreso.
+Altair Shadow 12.03 · Audio mejorado, volumen uniforme, velocidad sin alterar el tono, selección de voces y caché. Conserva avance y firma.
